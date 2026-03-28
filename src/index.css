@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+  
+  --color-neon-green: #39ff14;
+  --color-neon-blue: #00f3ff;
+  --color-neon-purple: #bc13fe;
+  --color-dark-bg: #050505;
+  --color-glass-bg: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-dark-bg text-white font-poppins selection:bg-neon-purple/30 selection:text-neon-blue;
+    overflow-x: hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-orbitron tracking-wider;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-glass-bg backdrop-blur-xl border border-glass-border;
+  }
+  
+  .neon-glow-green {
+    box-shadow: 0 0 15px theme('colors.neon-green'), 0 0 5px theme('colors.neon-green');
+  }
+  
+  .neon-glow-blue {
+    box-shadow: 0 0 15px theme('colors.neon-blue'), 0 0 5px theme('colors.neon-blue');
+  }
+  
+  .neon-glow-purple {
+    box-shadow: 0 0 15px theme('colors.neon-purple'), 0 0 5px theme('colors.neon-purple');
+  }
+
+  .neon-border-green {
+    @apply border-neon-green/50 hover:border-neon-green transition-colors duration-300;
+    box-shadow: inset 0 0 10px theme('colors.neon-green/10');
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-dark-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neon-purple/50 rounded-full hover:bg-neon-purple transition-colors;
+}
+
+/* Cyberpunk Grid Background */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(188, 19, 254, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(188, 19, 254, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.glow-orb {
+  @apply absolute rounded-full blur-[120px] opacity-20 pointer-events-none;
+}
